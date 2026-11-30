@@ -41,7 +41,7 @@ jobs:
           python-version: "3.12"
       - name: Write the AI declaration report
         run: |
-          pip install "aisignoff==1.0.0rc2"
+          pip install aisignoff
           mkdir -p public/signoff
           aisignoff report --html public/signoff/index.html --with-source --title "Industrial Mathematics Group website"
       # The site is served at the root of the custom domain, or under /<repository>/ on

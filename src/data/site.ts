@@ -4,10 +4,10 @@ export const site = {
   description:
     'Projects of the Industrial Mathematics Group: models, numerical methods and open-source software for problems from science and industry, with a focus on partial differential equations.',
   email: 'info@industrial-mathematics.org',
-  github: 'https://github.com/industrial-mathematics-group',
+  github: 'https://github.com/industrial-math',
   zenodo: 'https://zenodo.org/communities/img',
   aiPolicy:
-    'https://github.com/industrial-mathematics-group/.github/blob/main/.github/CONTRIBUTING.md#ai-assisted-contributions',
+    'https://github.com/industrial-math/.github/blob/main/.github/CONTRIBUTING.md#ai-assisted-contributions',
 };
 
 // An internal path like /software/, with the base path the site is served under (see astro.config.mjs).

@@ -59,7 +59,7 @@ The Node.js version is set in `.nvmrc`, and all workflows read it from there. To
 
 ## Pull requests
 
-All changes go through a PR into `main` and land as a merge commit whose message is the PR title and description. Fill in the AI declaration in the PR template honestly, using the [group's AI policy](https://github.com/industrial-mathematics-group/.github/blob/main/.github/CONTRIBUTING.md#ai-assisted-contributions). A person must take responsibility for each change.
+All changes go through a PR into `main` and land as a merge commit whose message is the PR title and description. Fill in the AI declaration in the PR template honestly, using the [group's AI policy](https://github.com/industrial-math/.github/blob/main/.github/CONTRIBUTING.md#ai-assisted-contributions). A person must take responsibility for each change.
 
 The declaration is also what aisignoff reads: `SIGNOFF.toml` enables `[history]`, so the lines a PR changes take the levels ticked in its description (the merge commit's message). Lines whose commit declares nothing fall back to the annotations in `SIGNOFF.toml`. The *File-signoff* check runs `aisignoff lint` on every push and PR; each deployment publishes the folder report at `/signoff/`, which the AI declarations page shows in a frame (only when the build finds `public/signoff/index.html`; to see it locally, run `aisignoff report --html public/signoff/index.html --with-source` first). A commit on a PR branch may say a higher `AI-Generation` for the lines it wrote (e.g. an agent's commit with `AI-Generation: G3` and `Assisted-by: …` lines in its message).
 

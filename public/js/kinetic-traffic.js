@@ -1,7 +1,7 @@
 // The two-class kinetic traffic model of Mezquita-Nieto, Goatin and Klar (arXiv:2608.27159),
 // on a ring road. This is a port of the path-conservative scheme in the "M-velocities path
 // conservative model" folder of
-// github.com/industrial-mathematics-group/multi-class-kinetic-traffic-flow-model.
+// github.com/industrial-math/multi-class-kinetic-traffic-flow-model.
 // File names in the comments refer to that repository.
 //
 // The state per cell is U = (f1, f2), each over the speeds v_i = i/M: f1 is the distribution of

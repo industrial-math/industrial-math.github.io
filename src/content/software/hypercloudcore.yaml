@@ -3,8 +3,8 @@ summary: Meshfree engine for hyperbolic systems, with particle grids, MLS scheme
 group: solve
 layer: engine
 language: Julia
-repo: https://github.com/industrial-mathematics-group/HyperCloudCore.jl
-docs: https://industrial-mathematics-group.github.io/HyperCloudCore.jl/stable/
+repo: https://github.com/industrial-math/HyperCloudCore.jl
+docs: https://industrial-math.github.io/HyperCloudCore.jl/stable/
 doi: 10.5281/zenodo.23124663
-signoff: https://industrial-mathematics-group.github.io/HyperCloudCore.jl/stable/aisignoff/
+signoff: https://industrial-math.github.io/HyperCloudCore.jl/stable/aisignoff/
 explore: /explore/hypercloud/

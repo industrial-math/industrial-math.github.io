@@ -4,11 +4,11 @@ import Layout from '../../layouts/Layout.astro';
 import { site, url } from '../../data/site';
 import { FINDINGS, LEVELS, SEVERITIES, describe, type Axis } from '../../lib/aisignoff';
 
-const tool = 'https://github.com/industrial-mathematics-group/aisignoff';
-const docs = 'https://industrial-mathematics-group.github.io/aisignoff/';
+const tool = 'https://github.com/industrial-math/aisignoff';
+const docs = 'https://industrial-math.github.io/aisignoff/';
 const pypi = 'https://pypi.org/project/aisignoff/';
 const doi = '10.5281/zenodo.24020702';
-// Keep in step with the organisation's aisignoff version (actions/setup-aisignoff in industrial-mathematics-group/.github)
+// Keep in step with the organisation's aisignoff version (actions/setup-aisignoff in industrial-math/.github)
 // and with the version the deploy workflow installs for the report below.
 const version = '0.25.0';
 // The deploy workflow writes this site's own folder report into public/signoff/ before the build.

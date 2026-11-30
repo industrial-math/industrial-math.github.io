@@ -1,6 +1,6 @@
 // The levels of the group's AI policy and the rules aisignoff checks, for the declaration builder on
-// /explore/ai-declarations/. Sources: CONTRIBUTING.md#ai-assisted-contributions in industrial-mathematics-group/.github
-// and the documentation of industrial-mathematics-group/aisignoff (Levels and rules), SIGNOFF.toml version 4.
+// /explore/ai-declarations/. Sources: CONTRIBUTING.md#ai-assisted-contributions in industrial-math/.github
+// and the documentation of industrial-math/aisignoff (Levels and rules), SIGNOFF.toml version 4.
 
 export type Axis = 'generation' | 'human' | 'ai';
 

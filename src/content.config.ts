@@ -30,6 +30,8 @@ const software = defineCollection({
     // Pages of this site: where the package can be tried ("Try it"), and where its results are shown ("Explore").
     demo: z.string().startsWith('/').optional(),
     explore: z.string().startsWith('/').optional(),
+    // The package's published aisignoff report (listed on /aisignoff/ and linked as "AI signoff").
+    signoff: z.string().url().optional(),
     order: z.number().default(100),
   }),
 });

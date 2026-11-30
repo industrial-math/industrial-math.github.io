@@ -5,4 +5,5 @@ language: Python
 repo: https://github.com/industrial-mathematics-group/aisignoff
 docs: https://industrial-mathematics-group.github.io/aisignoff/
 doi: 10.5281/zenodo.24020702
+signoff: https://industrial-mathematics-group.github.io/aisignoff/signoff/
 explore: /explore/ai-declarations/

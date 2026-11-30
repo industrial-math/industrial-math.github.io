@@ -3,7 +3,7 @@ summary: "Sign off on AI use per file: declares and checks AI generation (G0–G
 group: tools
 language: Python
 repo: https://github.com/industrial-math/aisignoff
-docs: https://industrial-math.github.io/aisignoff/
+docs: https://www.industrial-mathematics.org/aisignoff/
 doi: 10.5281/zenodo.24020702
-signoff: https://industrial-math.github.io/aisignoff/signoff/
+signoff: https://www.industrial-mathematics.org/aisignoff/signoff/
 explore: /explore/ai-declarations/

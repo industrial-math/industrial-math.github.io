@@ -4,7 +4,7 @@ group: solve
 layer: application
 language: Julia
 repo: https://github.com/industrial-math/HyperCloud.jl
-docs: https://industrial-math.github.io/HyperCloud.jl/stable/
+docs: https://www.industrial-mathematics.org/HyperCloud.jl/stable/
 doi: 10.5281/zenodo.23266176
-signoff: https://industrial-math.github.io/HyperCloud.jl/stable/aisignoff/
+signoff: https://www.industrial-mathematics.org/HyperCloud.jl/stable/aisignoff/
 explore: /explore/hypercloud/

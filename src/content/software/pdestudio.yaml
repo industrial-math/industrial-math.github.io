@@ -4,7 +4,7 @@ group: explore
 layer: application
 language: Julia
 repo: https://github.com/industrial-math/PDEStudio.jl
-docs: https://industrial-math.github.io/PDEStudio.jl/stable/
+docs: https://www.industrial-mathematics.org/PDEStudio.jl/stable/
 doi: 10.5281/zenodo.22962032
-signoff: https://industrial-math.github.io/PDEStudio.jl/stable/aisignoff/
+signoff: https://www.industrial-mathematics.org/PDEStudio.jl/stable/aisignoff/
 demo: /explore/pdestudio/

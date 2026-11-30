@@ -17,7 +17,7 @@ export const navigation = [
   { href: '/research/', label: 'Research' },
   { href: '/software/', label: 'Software' },
   { href: '/explore/', label: 'Explore' },
-  { href: '/aisignoff/', label: 'aisignoff' },
+  { href: '/reports/', label: 'Reports' },
   { href: '/publications/', label: 'Publications' },
   { href: '/team/', label: 'Team' },
   { href: '/news/', label: 'News' },

@@ -562,7 +562,7 @@ button:hover {
   gap: 1.25rem;
 }
 
-/* AI declarations: the three scales, the builder and the report. Each axis has its colour. */
+/* AI declarations: the three scales, the findings, the builder and the report. Each axis has its colour. */
 .scale-generation {
   --axis: var(--blue);
 }
@@ -573,6 +573,11 @@ button:hover {
 
 .scale-ai-review {
   --axis: var(--red);
+}
+
+/* Findings are reported, not declared: a neutral colour */
+.scale-findings {
+  --axis: var(--muted);
 }
 
 .scales {
@@ -649,6 +654,14 @@ button:hover {
   accent-color: var(--axis);
 }
 
+.builder fieldset:disabled {
+  opacity: 0.5;
+}
+
+.builder fieldset:disabled label {
+  cursor: default;
+}
+
 .builder label span {
   min-width: 1.8em;
   font-weight: 600;
@@ -665,14 +678,9 @@ button:hover {
   font-weight: 600;
 }
 
-.builder-label.is-invalid {
-  color: var(--red);
-  text-decoration: line-through;
-  text-decoration-thickness: 2px;
-}
-
-.builder-problems {
-  color: var(--red);
+.builder-needs {
+  margin: 0;
+  font-size: 0.95rem;
 }
 
 .builder-caption {

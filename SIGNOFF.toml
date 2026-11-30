@@ -1,5 +1,5 @@
-# AI declarations of this repository, checked by aisignoff (https://github.com/industrial-mathematics-group/aisignoff).
-# Levels: https://github.com/industrial-mathematics-group/.github/blob/main/.github/CONTRIBUTING.md#ai-assisted-contributions
+# AI declarations of this repository, checked by aisignoff (https://github.com/industrial-math/aisignoff).
+# Levels: https://github.com/industrial-math/.github/blob/main/.github/CONTRIBUTING.md#ai-assisted-contributions
 version = 3
 
 # Each line is declared by the commit that landed it on main: for a pull request, its merge commit, whose

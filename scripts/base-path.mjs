@@ -1,6 +1,6 @@
 // The path the site is served under. GitHub Pages serves it at the root of a custom domain, or
 // under /<repository>/ on github.io while none is set. The deploy workflow passes the address
-// from actions/configure-pages in PAGES_URL, e.g. https://industrial-mathematics-group.github.io/img-website.
+// from actions/configure-pages in PAGES_URL, e.g. https://industrial-math.github.io/img-website.
 // Without it, the site is built for the root of its domain.
 export function basePath(pagesUrl = process.env.PAGES_URL) {
   if (!pagesUrl) return '/';

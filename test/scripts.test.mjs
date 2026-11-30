@@ -42,8 +42,8 @@ test('checkLinks finds missing pages and anchors, and accepts valid links', () =
 test('basePath reads the base path from the GitHub Pages address', () => {
   assert.equal(basePath(undefined), '/');
   assert.equal(basePath('https://industrial-mathematics.org'), '/');
-  assert.equal(basePath('https://industrial-mathematics-group.github.io/img-website'), '/img-website');
-  assert.equal(basePath('https://industrial-mathematics-group.github.io/img-website/'), '/img-website');
+  assert.equal(basePath('https://industrial-math.github.io/img-website'), '/img-website');
+  assert.equal(basePath('https://industrial-math.github.io/img-website/'), '/img-website');
   assert.equal(withBase('/software/', '/'), '/software/');
   assert.equal(withBase('/software/', '/img-website'), '/img-website/software/');
 });

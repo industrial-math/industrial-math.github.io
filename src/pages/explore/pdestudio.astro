@@ -19,7 +19,7 @@ const examples = [
     <div class="page-head">
       <h1>Try PDEStudio</h1>
       <p>
-        <a href="https://github.com/industrial-mathematics-group/PDEStudio.jl">PDEStudio.jl</a> is our Makie front end for exploring PDE simulations computed with <a href="https://github.com/industrial-mathematics-group/PDEStudioCore.jl">PDEStudioCore.jl</a>. This page rebuilds its control panel in the browser and shows the built-in examples of PDEStudioCore, computed beforehand.
+        <a href="https://github.com/industrial-math/PDEStudio.jl">PDEStudio.jl</a> is our Makie front end for exploring PDE simulations computed with <a href="https://github.com/industrial-math/PDEStudioCore.jl">PDEStudioCore.jl</a>. This page rebuilds its control panel in the browser and shows the built-in examples of PDEStudioCore, computed beforehand.
       </p>
     </div>
   </div>
@@ -63,7 +63,7 @@ using PDEStudio, GLMakie
         <ul>
           {examples.map((ex) => <li><code>{ex.name}()</code>: {ex.equation}.</li>)}
         </ul>
-        <p>For your own solver, see the <a href="https://industrial-mathematics-group.github.io/PDEStudio.jl/stable/">PDEStudio documentation</a>.</p>
+        <p>For your own solver, see the <a href="https://www.industrial-mathematics.org/PDEStudio.jl/stable/">PDEStudio documentation</a>.</p>
       </div>
     </section>
 

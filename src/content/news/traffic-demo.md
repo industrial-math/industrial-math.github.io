@@ -4,7 +4,7 @@ date: 2026-11-05
 summary: A kinetic model for two classes of vehicles, and why its traffic can turn into stop-and-go waves.
 ---
 
-The demo on our front page runs the multi-class kinetic traffic model of Carmen Mezquita-Nieto, Paola Goatin and Axel Klar, from their preprint [A multi-class kinetic traffic flow model](https://arxiv.org/abs/2608.27159). It is a JavaScript port of the path-conservative scheme in their [MATLAB code](https://github.com/industrial-mathematics-group/multi-class-kinetic-traffic-flow-model).
+The demo on our front page runs the multi-class kinetic traffic model of Carmen Mezquita-Nieto, Paola Goatin and Axel Klar, from their preprint [A multi-class kinetic traffic flow model](https://arxiv.org/abs/2608.27159). It is a JavaScript port of the path-conservative scheme in their [MATLAB code](https://github.com/industrial-math/multi-class-kinetic-traffic-flow-model).
 
 ## Vehicles as distributions
 

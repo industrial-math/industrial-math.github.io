@@ -1,0 +1,6 @@
+name: 2d_Relaxation_System
+summary: "RelaxWLS2D.jl: the two-dimensional extension of RelaxWLS1D, an asymptotic-preserving meshfree solver for the relaxation system of the BGK model, which tends to the incompressible Navier–Stokes equations in the limit."
+group: research-code
+language: Julia
+repo: https://github.com/industrial-math/2d_Relaxation_System
+order: 4

@@ -1,0 +1,6 @@
+name: Bhote_Koshi_Flood_Nepal
+summary: "Meshfree Finite Pointset Method solvers for debris floods in steep mountain valleys (two-phase shallow water and nested 3D incompressible flow), with all scripts for the paper on the debris flood of 26 August 2026 in the Bhote Koshi valley, Nepal."
+group: paper-code
+language: Julia, Python and TeX
+repo: https://github.com/industrial-math/Bhote_Koshi_Flood_Nepal
+order: 4

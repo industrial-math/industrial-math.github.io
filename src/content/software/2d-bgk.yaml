@@ -1,0 +1,6 @@
+name: 2d_BGK
+summary: "ALEBGK2D.jl: a meshfree arbitrary Lagrangian–Eulerian solver for the two-dimensional BGK model in the low-Mach, small-Knudsen scaling on a doubly periodic box."
+group: research-code
+language: Julia
+repo: https://github.com/industrial-math/2d_BGK
+order: 3

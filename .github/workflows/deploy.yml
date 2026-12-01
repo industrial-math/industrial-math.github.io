@@ -36,7 +36,7 @@ jobs:
         run: node scripts/sync-zenodo.mjs
       # The folder report of this repository's AI declarations, published at /signoff/ and shown on
       # /explore/ai-declarations/. Keep the version in step with the organisation's File-signoff workflow.
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Write the AI declaration report

@@ -5,7 +5,7 @@ import Layout from '../layouts/Layout.astro';
 import { site, url } from '../data/site';
 
 // Every package with a published report: `signoff` in its entry in src/content/software/.
-const order = ['tools', 'solve', 'explore', 'paper-code'];
+const order = ['tools', 'solve', 'explore', 'paper-code', 'research-code'];
 const packages = (await getCollection('software'))
   .filter((entry) => entry.data.signoff)
   .sort((a, b) => order.indexOf(a.data.group) - order.indexOf(b.data.group) || a.data.name.localeCompare(b.data.name));

@@ -1,0 +1,6 @@
+name: 1d_BGK
+summary: "ALEBGK1D.jl: a meshfree arbitrary Lagrangian–Eulerian solver for the one-dimensional BGK model in the low-Mach, small-Knudsen scaling, following Tiwari, Klar and Russo (J. Comput. Phys. 2022)."
+group: research-code
+language: Julia
+repo: https://github.com/industrial-math/1d_BGK
+order: 1

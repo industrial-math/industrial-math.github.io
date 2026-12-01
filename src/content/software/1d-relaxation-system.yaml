@@ -1,0 +1,6 @@
+name: 1d_relaxation_system
+summary: "RelaxWLS1D.jl: a meshfree Eulerian solver for the one-dimensional relaxation (moment) system of the BGK model, with an asymptotic-preserving IMEX time discretisation whose time step does not depend on the scaling parameter."
+group: research-code
+language: Julia
+repo: https://github.com/industrial-math/1d_relaxation_system
+order: 2

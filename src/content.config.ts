@@ -20,7 +20,7 @@ const software = defineCollection({
   schema: z.object({
     name: z.string(),
     summary: z.string(),
-    group: z.enum(['solve', 'explore', 'tools', 'paper-code']),
+    group: z.enum(['solve', 'explore', 'tools', 'paper-code', 'research-code']),
     // Packages in 'solve' and 'explore': 'application' sits above 'engine' in the stack diagram.
     layer: z.enum(['application', 'engine']).optional(),
     language: z.string(),

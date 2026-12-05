@@ -14,46 +14,6 @@ enabled = true
 path = "**"
 AI-Generation = "G3"
 Human-Review = "H0"
-AI-Review = "A0"
 Reviewed-by = "blhackslash <dev@blackslash.win>"
 Assisted-by = ["Claude Opus 5.5 (Anthropic)"]
 
-[[commits]]
-commit = "e05571608af41fb4ce3c9a6ef22f1754e0a78dcf"   # Embedded aisignoff page (#14): the old template's A1 box was the self-check
-AI-Review = "A0"
-
-[[commits]]
-commit = "5552ac2a91e681509d1182f341b2698a7a840bfc"   # Updated to new aisignoff version (#13): the old template's A1 box was the self-check
-AI-Review = "A0"
-
-[[commits]]
-commit = "b136b439b4974dca2c5898cf6458e96c9aa1b0d8"   # Updated aidecl site to renamed package aisignoff (#12): the old template's A1 box was the self-check
-AI-Review = "A0"
-
-[[commits]]
-commit = "c6937849230a9109c030743b9a8cdd8d3000110f"   # Main dev (#11): the old template's A1 box was the self-check
-AI-Review = "A0"
-
-[[commits]]
-commit = "e1c486b399ee409be69a9b8bd295679079205668"   # Added AI declaration tool to website (#10): the old template's A1 box was the self-check
-AI-Review = "A0"
-
-[[commits]]
-commit = "3770352d00270c3c10f62425d60dd4e7b30cb0f9"   # Main dev (#9): the old template's A1 box was the self-check
-AI-Review = "A0"
-
-[[commits]]
-commit = "a6810da855f8eedda9c4f2211b379ad2d3b9d288"   # Add Axel Klar to the team page (#7): the old template's A1 box was the self-check
-AI-Review = "A0"
-
-[[commits]]
-commit = "b99d25b8b5c0d2ca205359fb440f2ba42a5f7041"   # Added PDEStudio test site (#4): the old template's A1 box was the self-check
-AI-Review = "A0"
-
-[[commits]]
-commit = "9728aee76aeab772f0137a3680e43e4b5fe92e85"   # Main dev (#3): the old template's A1 box was the self-check
-AI-Review = "A0"
-
-[[commits]]
-commit = "9009589abef15bcf06748bbbcb6ac35ea9bc4f7a"   # Main dev (#2): the old template's A1 box was the self-check
-AI-Review = "A0"

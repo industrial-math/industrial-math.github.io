@@ -31,7 +31,6 @@ The Node.js version is set in `.nvmrc`, and all workflows read it from there. To
 | PDEStudio in the browser | `src/pages/explore/pdestudio.astro`, `public/js/pdestudio/` (panel rules in `logic.js`), data in `public/pdestudio/` |
 | HyperCloud results | `src/pages/explore/hypercloud.astro`, images in `public/hypercloud/` |
 | AI declarations | `src/pages/explore/ai-declarations.astro`, levels and rules in `src/lib/aisignoff.ts` (keep in step with aisignoff's documentation, which defines the levels) |
-| The Reports tab (aisignoff reports of all repositories) | `src/pages/reports.astro`; a package is listed when its software entry has `signoff` (the URL of its published report) |
 | This repository's own AI declarations | `SIGNOFF.toml` (see *Pull requests* below) |
 
 `src/data/zenodo.json` is written by `scripts/sync-zenodo.mjs` during deployment. Don't edit it by hand.

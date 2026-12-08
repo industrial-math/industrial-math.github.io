@@ -17,7 +17,7 @@ The Node.js version is set in `.nvmrc`, and all workflows read it from there. To
 
 | To change | Edit |
 |:---|:---|
-| A person | `src/content/people/<name>.yaml` |
+| A person | `src/content/people/<name>.yaml` (`category: leadership` for the Leadership section, else Members) |
 | A software package | `src/content/software/<name>.yaml` |
 | A research area | `src/content/research/<order>-<name>.md` |
 | A paper | `src/content/publications/<first-author-year>.yaml` |

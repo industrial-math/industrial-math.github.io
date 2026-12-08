@@ -10,7 +10,7 @@ const pypi = 'https://pypi.org/project/aisignoff/';
 const doi = '10.5281/zenodo.24020702';
 // Keep in step with the organisation's aisignoff version (actions/setup-aisignoff in industrial-math/.github)
 // and with the version the deploy workflow installs for the report below.
-const version = '0.25.0';
+const version = '0.35.2';
 // The deploy workflow writes this site's own folder report into public/signoff/ before the build.
 const ownReport = existsSync('public/signoff/index.html');
 const axes: { key: Axis; letter: string; title: string; question: string; slug: string }[] = [
@@ -20,7 +20,7 @@ const axes: { key: Axis; letter: string; title: string; question: string; slug: 
 ];
 const initial = { generation: 2, human: 2, ai: 1, findings: 0 };
 const example = describe(initial);
-// The example of aisignoff's documentation (Declaring lines): how the lines of one file change.
+// How the lines of one file change (aisignoff's model: the commit that last changed a line declares it).
 const solver = [
   ['A pull request adds it, declared G0 H2 A0', '200 lines G0 H2 A0'],
   ['Another rewrites 100 lines, declared G2 H1 A1', '100 lines G0 H2 A0, 100 lines G2 H1 A1'],
@@ -29,7 +29,7 @@ const solver = [
 ];
 ---
 
-<Layout title="AI declarations" description="How we declare the use of AI in our code, file by file and line by line, and aisignoff, the tool that checks it.">
+<Layout title="AI declarations" description="How we declare the use of AI in our code, line by line, and aisignoff, the tool that checks it.">
   <div class="wrap">
     <div class="page-head">
       <h1>AI declarations</h1>
@@ -56,10 +56,13 @@ const solver = [
           <ul>
             <li><strong>Context-free:</strong> the reviewer gets the content and the task, not the generating conversation or the author’s conclusions. A subagent with a fresh context counts.</li>
             <li><strong>Different model:</strong> a model that wrote no part of the change. Another model of the same vendor counts; another version of the same model doesn’t. For human-written content, every model is a different one.</li>
-            <li><strong>Capable:</strong> in the same tier as the model that wrote the content, or above; for human-written content, in the two top tiers. A check by a weaker model counts as A1.</li>
+            <li><strong>Capable:</strong> what the repository’s gate asks of the reviewer: a ranking of models by tier, version and effort, and rules by path. A check by a model below that tier doesn’t pass as A2 or A3.</li>
           </ul>
           <p>No level of generation requires an AI review by itself; a repository can set minimum levels of its own. Whatever wrote the content, a human is responsible for it, at every level of human review.</p>
-          <p><a href={site.aiPolicy}>The full AI policy</a>, with the model tiers and examples for code, research and writing</p>
+          <ul class="links">
+            <li><a href={`${docs}levels/`}>The levels in full</a>, with examples for code, research and writing</li>
+            <li><a href={site.aiPolicy}>Our AI policy</a>: how we use them in our repositories</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -74,14 +77,14 @@ const solver = [
             {SEVERITIES.map((s) => <tr><td><code>{s.value}</code></td><td>{s.meaning}</td><td>{s.findings}</td></tr>)}
           </tbody>
         </table>
-        <p>From these, aisignoff’s reports show a fourth scale that nobody declares: what the last independent AI review of each line left open.</p>
+        <p>From these, aisignoff’s reports show a fourth scale that nobody declares: what the independent AI reviews of each line left open. The deepest review anchors it: a later review clears a finding only when it is at least as deep, and any later review can add one.</p>
         <table>
           <thead><tr><th>Level</th><th>Meaning</th></tr></thead>
           <tbody>
             {FINDINGS.map((f) => <tr><td><strong>{f.level}</strong> {f.name}</td><td>{f.meaning}</td></tr>)}
           </tbody>
         </table>
-        <p>A finding is recorded, never a threshold: a change with a major finding can be merged, and its lines show F2 until a later review finds the problem fixed. The reviewer only reviews and changes nothing; the fixes are the author’s. Lines that a later change touches go back to F-, so a fix is unreviewed until the next review, never silently clean. The reports of A2 and A3 reviews go into a review folder (<code>reviews/</code>) that needs no declaration and is add-only, so no later change can rewrite an earlier review.</p>
+        <p>A finding is recorded, never a threshold: a change with a major finding can be merged, and its lines show F2 until a later review finds the problem fixed. The reviewer only reviews and changes nothing; the fixes are the author’s. Lines that a later change touches go back to F-, so a fix is unreviewed until the next review, never silently clean. The reports of A2 and A3 reviews, and the record of every review done after a merge, go into a review folder (<code>reviews/</code>) that needs no declaration and is add-only, so no later change can rewrite an earlier review.</p>
       </div>
     </section>
 
@@ -118,28 +121,30 @@ const solver = [
           <ul class="builder-needs" data-builder-needs>
             {example.needs.map((text) => <li>{text}</li>)}
           </ul>
-          <p class="builder-caption">In a commit message, for the lines it lands (a pull request ticks the same levels in its template):</p>
+          <p class="builder-caption">In a pull request description, for the lines it lands (or ticked in its template):</p>
           <pre><code data-builder-lines>{example.lines}</code></pre>
-          <p class="builder-caption">In <code>SIGNOFF.toml</code>, for the files in <code>src/</code>:</p>
-          <pre><code data-builder-toml>{example.toml}</code></pre>
-          <p class="builder-caption">Or written by the tool:</p>
-          <pre><code data-builder-command>{example.command}</code></pre>
+          <div data-builder-later hidden={!example.toml}>
+            <p class="builder-caption">The same AI review done after the merge: a record file in the review folder, which never goes into <code>SIGNOFF.toml</code>…</p>
+            <pre><code data-builder-toml>{example.toml}</code></pre>
+            <p class="builder-caption">…written by the tool:</p>
+            <pre><code data-builder-command>{example.command}</code></pre>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section">
-      <h2>Files and lines</h2>
+      <h2>Lines, from the history</h2>
       <div class="prose">
-        <p><strong>Files.</strong> A <code>SIGNOFF.toml</code> maps paths to levels, like <a href="https://reuse.software">REUSE</a> does for licences: a default for every file, then exceptions for folders and globs, where the last matching entry wins. This needs nothing but <code>SIGNOFF.toml</code>, and suits results, data, notebooks and papers. aisignoff never reads a declaration from the content of a file: everything it knows comes from <code>SIGNOFF.toml</code> and from git.</p>
-        <p><strong>Lines.</strong> With <code>[history]</code> in <code>SIGNOFF.toml</code>, every line has one owner: the commit that landed it on the default branch. For a pull request that is its merge commit, whose message is the pull request’s description with the ticked declaration. A pull request that changes 35 lines of an 800-line file changes the levels of those 35 lines. Commits inside a pull request declare nothing, except that one may say a higher generation for the lines it wrote, such as an agent’s commit in a pull request declared G1. Lines whose owner declares nothing keep the declaration of their file.</p>
+        <p>Every line has one owner: the commit that last changed it on the default branch, as <code>git blame</code> finds it. For a pull request that is its merge or squash commit, whose message is the pull request’s description with the ticked declaration, so a pull request declares exactly the lines it changed. A pull request that changes 35 lines of an 800-line file changes the levels of those 35 lines. The commits inside a pull request declare nothing; one that says a higher generation than the description fails the check before the merge.</p>
         <table>
           <thead><tr><th>A 200-line file</th><th>Its lines</th></tr></thead>
           <tbody>
             {solver.map(([step, result]) => <tr><td>{step}</td><td>{result}</td></tr>)}
           </tbody>
         </table>
-        <p>Generation follows the line and changes only when the line changes. The history of the default branch is never rewritten, so a review done later is recorded on top of it: <code>aisignoff attest</code> records a review of whole files, by the content that was checked, or of the lines one commit landed, so it never covers code written after the review. A person’s review goes into <code>SIGNOFF.toml</code>, an AI review into a record file in the review folder. A wrong declaration of a commit is corrected with <code>aisignoff correct</code>, and <code>aisignoff gc</code> deletes records that cover no line any more. Every line is worked out from the whole history on each run; a cache in <code>.git</code> keeps that fast.</p>
+        <p>Generation follows the line and changes only when the line changes. Reviews can be raised later: <code>aisignoff attest</code> records a review of whole files, by the content that was checked, or of the lines one commit landed, so it never covers code written after the review. A person’s review goes into <code>SIGNOFF.toml</code>; an AI review only into a record file of the review folder, never into <code>SIGNOFF.toml</code>. A wrong declaration of a commit is corrected with <code>aisignoff correct</code>, and when old AI reviews are wrong or incomplete, a repository starts them fresh from one commit on (<code>ai-reviews-since</code>) and records new ones. Every line is worked out from the whole history on each run; a cache in <code>.git</code> keeps that fast.</p>
+        <p><code>SIGNOFF.toml</code> holds the settings, the declaration of lines whose commit declares nothing (the history before aisignoff, a quick push), and a person’s corrections and reviews. A repository that isn’t developed through pull requests, such as a folder of results or a paper, can declare whole files there instead, like <a href="https://reuse.software">REUSE</a> does for licences; such declarations are marked self-declared, since nothing checks them against the history. aisignoff never reads a declaration from the content of a file.</p>
       </div>
     </section>
 
@@ -165,22 +170,19 @@ const solver = [
         <pre><code># or: uv tool install aisignoff, or: pip install aisignoff
 pipx install aisignoff
 
-# a default for every file
-aisignoff init -g G0 -H H2 -a A0 --reviewed-by "Jane Doe"
+# SIGNOFF.toml with [history], the gate's rules, and a pointer for AI agents in AGENTS.md;
+# the annotation declares the lines no commit declares
+aisignoff init -g G0 -H H1 --reviewed-by "Jane Doe" --history
 
-# the exceptions, by file, folder or glob
-aisignoff annotate results/ -g G2 -H H1 -a A1 \
-    --assisted-by "Claude Opus 5.5 (Anthropic)" \
-    --ai-reviewed-by "Claude Opus 5.5 (Anthropic), new session" \
-    --findings none \
-    --reviewed-by "Jane Doe"
+# is every line declared?
+aisignoff lint
 
-# is every file, and with [history] every line, declared?
-aisignoff lint</code></pre>
-        <p><code>lint</code> fails while anything lacks a valid declaration or falls below the repository’s minimum levels, set in a <code>[policy]</code> table, for example a line-by-line human review for everything an agent wrote. It also catches declarations that contradict the definitions: an AI review whose reviewer is only the generating session, or an A2 or A3 by a model that wrote the content. Any level can be left as <code>TODO</code> for the person who will review it; <code>lint</code> reports it until it is filled in. Before the merge, <code>lint --declare-from</code> reads a pull request’s description as its merge commit will carry it and checks that it is complete, with the findings and, for A2 and A3, a report the pull request adds.</p>
-        <p>For AI agents, <code>aisignoff guide</code> prints a one-page brief, for an agent that writes a change (what to declare, and that it never declares a review of its own work) or one that reviews it. <code>aisignoff init</code> points to it from the repository’s <code>AGENTS.md</code>.</p>
-        <p>Our repositories use the organisation’s ready-made workflows: <em>File-signoff</em> runs <code>aisignoff lint</code> on every push and pull request, writes the folder report and publishes the badges; <em>PR-signoff</em> checks the declaration ticked in each pull request, and <em>Signoff-Badges</em> sums up the merged ones. A pre-commit hook runs the same check before each commit.</p>
-        <p>The current release is {version}. While the format still changes, aisignoff stays below 1.0, so pin an exact version in a workflow; from 1.0 on it will follow semantic versioning. The release candidates 1.0.0rc1 to rc10 came before 0.15.0 and are yanked. <code>SIGNOFF.toml</code> version 4 has the AI review scale above; until November 2026, A1 was the self-check of the generating session. Files of version 3 are still read and shown on today’s scale, and a script converts them.</p>
+# a pull request, before its merge
+aisignoff lint --declare-from description.md --base origin/main</code></pre>
+        <p><code>lint</code> fails while any line lacks a valid declaration. Before the merge, <code>lint --declare-from</code> reads a pull request’s description as its merge commit will carry it, so that the levels it shows are the levels the lines will have: it checks that the description is complete, with the findings and, for A2 and A3, a report the pull request adds, and that it meets the repository’s <em>gate</em>: which models may write a path, which reviews and reviewers it needs, and its minimum levels, for example a line-by-line human review for everything an agent wrote. The gate applies only before the merge, so a stricter rule never changes what has landed. It also catches declarations that contradict the definitions: an AI review whose reviewer is only the generating session, or an A2 or A3 by a model that wrote the content.</p>
+        <p>For AI agents, <code>aisignoff guide</code> prints a one-page brief, for an agent that writes a change (what to declare, and that it never declares a review of its own work) or one that reviews it, and <code>aisignoff pr-body</code> fills in the pull request template. <code>aisignoff init</code> points to the guide from the repository’s <code>AGENTS.md</code>.</p>
+        <p>Our repositories use the organisation’s ready-made workflows: <em>File-signoff</em> runs <code>aisignoff lint</code> on every push and pull request, writes the folder report and publishes the badges; <em>PR-signoff</em> checks the declaration of each pull request against the gate, and <em>Signoff-Badges</em> sums up the merged ones. A pre-commit hook runs the same check before each commit.</p>
+        <p>The current release is {version}. aisignoff stays below 1.0 until its <a href={`${docs}contract/`}>1.0 contract</a> is final, so pin an exact version in a workflow; from 1.0 on it follows semantic versioning, with a conformance corpus of small histories that pins how lines are resolved. The release candidates 1.0.0rc1 to rc10 came before 0.15.0 and are yanked.</p>
         <ul class="links">
           <li><a href={docs}>Documentation</a></li>
           <li><a href={tool}>Code</a></li>
@@ -216,6 +218,7 @@ aisignoff lint</code></pre>
       field('lines').textContent = d.lines;
       field('toml').textContent = d.toml;
       field('command').textContent = d.command;
+      field('later').hidden = !d.toml; // A0: no AI review to record
     };
     form.addEventListener('change', update);
     update();

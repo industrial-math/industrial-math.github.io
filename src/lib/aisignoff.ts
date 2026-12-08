@@ -1,6 +1,5 @@
-// The levels of the group's AI policy and the rules aisignoff checks, for the declaration builder on
-// /explore/ai-declarations/. Sources: CONTRIBUTING.md#ai-assisted-contributions in industrial-math/.github
-// and the documentation of industrial-math/aisignoff (Levels and rules), SIGNOFF.toml version 4.
+// The levels and the rules aisignoff checks, for the declaration builder on /explore/ai-declarations/.
+// Source: the documentation of industrial-math/aisignoff (Levels and findings, Reviews), aisignoff 0.35.
 
 export type Axis = 'generation' | 'human' | 'ai';
 
@@ -42,13 +41,14 @@ export const SEVERITIES: { value: string; findings: string; meaning: string }[] 
   { value: 'critical', findings: 'F3', meaning: 'The work fails its purpose, or does harm.' },
 ];
 
-// The fourth axis of the reports: what the last independent AI review of a line left open. Nobody declares it.
+// The fourth axis of the reports: what the independent AI reviews of a line left open, anchored at the deepest one.
+// Nobody declares it.
 export const FINDINGS: { level: string; name: string; meaning: string }[] = [
   { level: 'F-', name: 'Not reviewed', meaning: 'No independent AI review (A1–A3) has covered the line since it last changed.' },
-  { level: 'F0', name: 'Nothing open', meaning: 'The last review found nothing, or only trivial problems.' },
-  { level: 'F1', name: 'Minor finding', meaning: 'The last review found a minor problem.' },
-  { level: 'F2', name: 'Major finding', meaning: 'The last review found a major problem.' },
-  { level: 'F3', name: 'Critical finding', meaning: 'The last review found a critical problem.' },
+  { level: 'F0', name: 'Nothing open', meaning: 'The last review of the deepest level, and every review after it, found nothing or only trivial problems.' },
+  { level: 'F1', name: 'Minor finding', meaning: 'The worst finding since that review is minor.' },
+  { level: 'F2', name: 'Major finding', meaning: 'The worst finding since that review is major.' },
+  { level: 'F3', name: 'Critical finding', meaning: 'The worst finding since that review is critical.' },
 ];
 
 export interface Declaration {
@@ -66,20 +66,23 @@ export interface Described {
   needs: string[];
   // The findings level the lines get when the declaration lands.
   findings: string;
-  // "Key: value" lines for a commit message ([history] in SIGNOFF.toml).
+  // "Key: value" lines for a pull request description or a commit message.
   lines: string;
+  // A later AI review of the merged change: a record file of the review folder, and the command that writes it.
+  // Empty for A0, which records nothing.
   toml: string;
   command: string;
 }
 
-// The names in the examples. Any model counts for A1, including the one that wrote the change; A2 and A3 need a
-// model that isn't in Assisted-by, of the same tier or above (GPT Sol is tier 2, like Opus).
+// The names in the examples, as a gate's ranking names models (version, vendor, effort). Any model counts for A1,
+// including the one that wrote the change; A2 and A3 need a model that isn't in Assisted-by, of the tier the gate asks.
 export const EXAMPLE = {
   person: 'Jane Doe',
-  assisted: 'Claude Opus 5.5 (Anthropic)',
-  newSession: 'Claude Opus 5.5 (Anthropic), new session',
+  assisted: 'Claude Opus 5.5 (Anthropic) [effort=high]',
+  newSession: 'Claude Opus 5.5 (Anthropic) [effort=high], new session',
   report: 'reviews/pull12.md',
-  otherModel: 'GPT Sol (OpenAI)',
+  otherModel: 'GPT Sol 6.2 (OpenAI) [effort=high]',
+  commit: '6686c01',
 };
 
 const level = (axis: Axis, i: number) => LEVELS[axis][i].level;
@@ -105,8 +108,8 @@ export function needs({ generation, ai }: Declaration): string[] {
   } else {
     out.push(
       generation === 0
-        ? 'A capable model (tier 1 or 2 for human-written content) in AI-Reviewed-by, followed by its review report, committed in reviews/ or linked.'
-        : 'A different, capable model in AI-Reviewed-by: not one named in Assisted-by, and of the same tier or above. After it, its review report, committed in reviews/ or linked.',
+        ? 'A capable model in AI-Reviewed-by (the repository’s gate says which tier), followed by its review report, committed in reviews/ or linked.'
+        : 'A different, capable model in AI-Reviewed-by: not one named in Assisted-by, of the tier the repository’s gate asks. After it, its review report, committed in reviews/ or linked.',
     );
     if (ai === 3) out.push('The new evidence (tests, scripts, benchmarks, derivations), committed with the report.');
   }
@@ -114,7 +117,7 @@ export function needs({ generation, ai }: Declaration): string[] {
   return out;
 }
 
-export function describe(d: Declaration, path = 'src/**'): Described {
+export function describe(d: Declaration): Described {
   const g = level('generation', d.generation);
   const h = level('human', d.human);
   const a = level('ai', d.ai);
@@ -138,25 +141,23 @@ export function describe(d: Declaration, path = 'src/**'): Described {
     ...(reviewer ? [`AI-Reviewed-by: ${reviewer}`] : []),
     ...(severity ? [`AI-Review-Findings: ${severity.value}`] : []),
   ].join('\n');
-  const toml = [
-    '[[annotations]]',
-    `path = "${path}"`,
-    `AI-Generation = "${g}"`,
-    `Human-Review = "${h}"`,
-    `AI-Review = "${a}"`,
-    ...(assisted ? [`Assisted-by = "${assisted}"`] : []),
-    ...(reviewer ? [`AI-Reviewed-by = "${reviewer}"`] : []),
-    ...(severity ? [`AI-Review-Findings = "${severity.value}"`] : []),
-    `Reviewed-by = "${EXAMPLE.person}"`,
-  ].join('\n');
-  const folder = path.replace(/\/\*\*$/, '/');
-  const command = [
-    `aisignoff annotate ${folder} -g ${g} -H ${h} -a ${a}`,
-    ...(assisted ? [`    --assisted-by "${assisted}"`] : []),
-    ...(reviewer ? [`    --ai-reviewed-by "${reviewer}"`] : []),
-    ...(severity ? [`    --findings ${severity.value}`] : []),
-    `    --reviewed-by "${EXAMPLE.person}"`,
-  ].join(' \\\n');
+  // a later review of the merged change goes into a record file of the review folder, never into SIGNOFF.toml
+  const toml = !reviewer
+    ? ''
+    : [
+        '[[attestations]]',
+        `commit = "${EXAMPLE.commit}"   # the merge or squash commit of the pull request`,
+        `AI-Review = "${a}"`,
+        `AI-Reviewed-by = "${reviewer}"`,
+        `AI-Review-Findings = "${severity!.value}"`,
+      ].join('\n');
+  const command = !reviewer
+    ? ''
+    : [
+        `aisignoff attest --commit ${EXAMPLE.commit} -a ${a}`,
+        `    --findings ${severity!.value}`,
+        `    --ai-reviewed-by "${reviewer}"`,
+      ].join(' \\\n');
   return { label: `${g} · ${h} · ${a}`, sentence, needs: needs(d), findings: severity ? severity.findings : 'F-', lines, toml, command };
 }
 

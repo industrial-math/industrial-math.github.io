@@ -3,7 +3,13 @@ import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import { site } from '../data/site';
 
-const people = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
+const people = (await getCollection('people')).sort(
+  (a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name),
+);
+const sections = [
+  { title: 'Leadership', people: people.filter((p) => p.data.category === 'leadership') },
+  { title: 'Members', people: people.filter((p) => p.data.category === 'members') },
+].filter((s) => s.people.length);
 ---
 
 <Layout title="Team" description="People in the Industrial Mathematics Group.">
@@ -12,24 +18,26 @@ const people = (await getCollection('people')).sort((a, b) => a.data.order - b.d
       <h1>Team</h1>
     </div>
 
-    <section class="section">
-      <h2>People</h2>
-      <div>
-        <ul class="entry-list">
-          {people.map((person) => (
-            <li>
-              <div class="entry-title">{person.data.name}</div>
-              {person.data.role && <p class="entry-meta">{person.data.role}</p>}
-              <ul class="links" style="margin-top:0.25rem">
-                {person.data.orcid && <li><a href={person.data.orcid}>ORCID</a></li>}
-                {person.data.github && <li><a href={`https://github.com/${person.data.github}`}>GitHub</a></li>}
-                {person.data.website && <li><a href={person.data.website}>Website</a></li>}
-              </ul>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+    {sections.map((section) => (
+      <section class="section">
+        <h2>{section.title}</h2>
+        <div>
+          <ul class="entry-list">
+            {section.people.map((person) => (
+              <li>
+                <div class="entry-title">{person.data.name}</div>
+                {person.data.role && <p class="entry-meta">{person.data.role}</p>}
+                <ul class="links" style="margin-top:0.25rem">
+                  {person.data.orcid && <li><a href={person.data.orcid}>ORCID</a></li>}
+                  {person.data.github && <li><a href={`https://github.com/${person.data.github}`}>GitHub</a></li>}
+                  {person.data.website && <li><a href={person.data.website}>Website</a></li>}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))}
 
     <section class="section">
       <h2>Contact</h2>

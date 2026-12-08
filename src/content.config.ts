@@ -10,7 +10,9 @@ const people = defineCollection({
     orcid: z.string().url().optional(),
     github: z.string().optional(),
     website: z.string().url().optional(),
-    // Lower numbers are listed first.
+    // The section of the team page: the group's leadership, or its members.
+    category: z.enum(['leadership', 'members']).default('members'),
+    // Lower numbers are listed first within a section; then by name.
     order: z.number().default(100),
   }),
 });
